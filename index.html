@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เบ๊นซ์ & ขวัญ · Wedding</title>
+<meta name="claude:search" content="A Thai wedding e-invitation in cream and gold with diamond sparkles and Thai-style lettering. Guests scroll through the cover photo, invitation, countdown, full ceremony schedule, pastel Thai dress code, venue map buttons, photo gallery and a gift section with a PromptPay QR, with optional romantic Thai-style instrumental music. It resembles a digital wedding card or online invitation website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Srisakdi:wght@400;700&family=Taviraj:wght@300;400;500;600&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf6ea;--card:#fff;--ink:#4a3b22;--mute:#7a6a4f;--gold:#c9a24a;--deep:#8c6a1f;--lite:#f6e3a1}
+*{box-sizing:border-box;min-width:0}
+.nw{display:block;white-space:nowrap}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 Taviraj,serif;overflow-x:clip;text-align:center}
+h2{font:700 clamp(34px,9vw,48px)/1.25 Srisakdi,serif;color:var(--deep);margin:0 0 6px}
+.en{font:500 13px/1.4 Taviraj,serif;letter-spacing:.3em;color:var(--gold);margin:0 0 4px}
+.script{font-family:Charmonman,cursive}
+section{position:relative;padding:72px 20px;max-width:640px;margin:0 auto}
+.frame{position:absolute;inset:14px;border:2px solid var(--gold);pointer-events:none}
+.frame::after{content:"";position:absolute;inset:6px;border:1px solid var(--gold);opacity:.6}
+.spark{position:absolute;width:var(--s,22px);aspect-ratio:1;background:linear-gradient(135deg,#fff7d6,var(--gold) 55%,#b8892c);clip-path:path('M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0 Z');animation:tw 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes tw{0%,100%{transform:scale(.55) rotate(0);opacity:.5}50%{transform:scale(1) rotate(20deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.spark{animation:none}html{scroll-behavior:auto}}
+
+/* cover */
+#cover{max-width:none;padding:0;color:#fff;background:#3a2c14}
+#cover .pic{position:relative;width:min(100%,640px,calc(100svh * 2 / 3));margin:0 auto}
+#cover .pic img{display:block;width:100%;height:100svh;min-height:560px;max-height:960px;object-fit:cover;object-position:62% 0}
+#cover .pic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(rgba(50,38,16,0),rgba(50,38,16,.55) 35%,rgba(45,34,14,.88))}
+#cover .in{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 18px 22px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+#cover .en{color:var(--lite)}
+#cover h1{font:700 clamp(38px,10.5vw,60px)/1.35 Charmonman,cursive;margin:2px 0 2px;color:#fbe9b0;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+#cover .date{font:600 20px/1 Taviraj,serif;letter-spacing:.25em;border-top:1px solid var(--gold);display:inline-block;padding-top:14px;margin-top:4px}
+#cover p{margin:8px 0 0;line-height:1.6;font-weight:400}
+#cover .frame{border-color:rgba(246,227,161,.9)}
+.open{margin-top:12px;min-height:46px;padding:0 24px;border-radius:999px;border:1px solid var(--lite);background:rgba(255,255,255,.14);color:#fff;font:400 16px Taviraj,serif;cursor:pointer;backdrop-filter:blur(4px)}
+
+/* invitation */
+.arch{width:min(78%,360px);aspect-ratio:2/3;object-fit:cover;border-radius:999px 999px 24px 24px;border:3px solid var(--gold);box-shadow:0 0 0 8px var(--bg),0 0 0 9px var(--gold);display:block;margin:8px auto 30px}
+.parents{font-weight:500;margin:0}
+.parents .and{display:block;color:var(--gold);font-weight:400}
+@media(min-width:560px){.parents .nw,.parents .and{display:inline}.parents .and{margin:0 .45em}}
+.names{margin:18px 0}
+.names b{display:block;font:700 clamp(22px,5.8vw,36px)/1.55 Charmonman,cursive;color:var(--deep)}
+.names small{display:block;color:var(--mute);font:500 15px/1.6 Cinzel,serif;letter-spacing:.06em}
+.names i{display:block;font:400 30px/1.2 Charmonman,cursive;color:var(--gold);font-style:normal;margin:6px 0}
+.day{font:600 24px/1.4 Taviraj,serif;border-top:2px solid var(--gold);display:inline-block;padding-top:16px;margin:10px 0 0}
+
+/* countdown */
+#count{display:flex;justify-content:center;gap:10px;margin:26px 0 0}
+#count div{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:12px 6px;width:76px}
+#count b{display:block;font:600 30px/1.1 Taviraj,serif;color:var(--deep)}
+#count span{font-size:13px;color:var(--mute)}
+
+/* schedule */
+.tl{margin:22px auto 30px;max-width:520px;padding:0}
+.tl li{list-style:none;padding:16px 0;border-bottom:1px dashed rgba(201,162,74,.5)}
+.tl li:last-child{border:0}
+.tl time{display:block;font:600 22px/1.5 Taviraj,serif;color:var(--deep);margin-bottom:2px}
+.tl .nw{font-weight:400}
+.tl .nw:first-of-type{font-weight:500;font-size:18px}
+.round{width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border-radius:200px;border:3px solid var(--gold)}
+
+/* dress */
+.lead{font:500 19px/1.6 Taviraj,serif;margin:4px 0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0 30px}
+.duo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;border:2px solid var(--gold)}
+.pastel{width:120px;height:120px;border-radius:50%;margin:0 auto;border:3px solid #fff;box-shadow:0 0 0 2px var(--gold),0 8px 24px rgba(201,162,74,.25);background:conic-gradient(#f6c9d4,#f9d3b4,#f7e7a8,#c8ecd9,#c4dcf4,#dccbf2,#f6c9d4)}
+.theme{font:600 20px/1.4 Taviraj,serif;color:var(--deep);letter-spacing:.06em;margin:16px 0 0}
+
+/* venue */
+.place{background:var(--card);border:1px solid var(--gold);border-radius:24px;padding:22px 18px;margin:18px 0}
+.place strong{display:block;font-size:19px;font-weight:500}
+.place span{color:var(--mute);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;margin-top:14px;border-radius:999px;background:linear-gradient(135deg,#e2c26b,#b8892c);color:#fff;font:500 17px Taviraj,serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 4px 14px rgba(140,106,31,.3)}
+.btn:focus-visible,.open:focus-visible,#music:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.btn svg{width:18px;height:18px;fill:currentColor}
+
+/* gallery */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 14px;margin:24px -20px 0;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 78%;max-width:360px;aspect-ratio:3/4;object-fit:cover;border-radius:22px;scroll-snap-align:center;border:2px solid var(--gold)}
+.nav{display:flex;justify-content:center;gap:14px}
+.nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--deep);font-size:22px;cursor:pointer}
+
+/* gift */
+.note{max-width:440px;margin:14px auto 0;font-weight:400}
+.note em{display:block;font:400 26px/1.5 Charmonman,cursive;color:var(--deep);font-style:normal;margin-top:10px}
+.qr{width:min(84%,320px);border-radius:18px;border:2px solid var(--gold);background:#fff;padding:10px;display:block;margin:24px auto 0}
+.bank{background:linear-gradient(135deg,#fff8e4,#f3e2b2);border:1px solid var(--gold);border-radius:22px;padding:22px;margin:22px auto 0;max-width:420px}
+.bank p{margin:0}
+.acc{font:600 30px/1.3 Taviraj,serif;letter-spacing:.04em;color:var(--ink);margin:4px 0!important}
+#copied{display:block;min-height:22px;font-size:14px;color:var(--deep);margin-top:6px}
+
+/* thanks */
+#thanks{max-width:none;padding:0;background:#3a2c14;color:#fff}
+#thanks .photo{position:relative;max-width:640px;margin:0 auto}
+#thanks img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 55%}
+#thanks .frame{border-color:rgba(246,227,161,.9)}
+#thanks .txt{position:absolute;top:15%;left:0;right:0;max-width:640px;margin:0 auto;padding:14px 16px;background:radial-gradient(ellipse at center,rgba(40,30,12,.42),rgba(40,30,12,0) 70%);text-shadow:0 2px 10px rgba(0,0,0,.5)}
+#thanks .en{color:var(--lite)}
+#thanks h3{font:700 clamp(17px,4.9vw,26px)/1.6 Charmonman,cursive;color:#fff;margin:2px 0;white-space:nowrap}
+#thanks .script{font-size:20px;color:var(--lite);margin:4px 0 0}
+footer{padding:20px;font-size:13px;color:var(--mute)}
+
+/* music */
+#music{position:fixed;right:16px;bottom:16px;z-index:9;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#e2c26b,#b8892c);color:#fff;font:22px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#music.on{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#music.on{animation:none}}
+</style>
+</head>
+<body>
+
+<button id="music" aria-label="เปิดหรือปิดเพลง" title="เพลง">♪</button>
+
+<section id="cover">
+  <div class="frame"></div>
+  <i class="spark" style="top:7%;left:10%;--s:30px"></i>
+  <i class="spark" style="top:12%;right:12%;--s:22px;--d:1s"></i>
+  <i class="spark" style="top:26%;left:22%;--s:14px;--d:2s"></i>
+  <div class="pic"><img src="p9.jpg" alt="เบ๊นซ์และขวัญ ที่วัดอรุณ">
+  <div class="in">
+    <p class="en">WE'RE GETTING MARRIED</p>
+    <h1>เบ๊นซ์ &amp; ขวัญ</h1>
+    <div class="date">20 . 03 . 2570</div>
+    <p data-fit><span class="nw">วัดอรุณราชวรารามราชวรมหาวิหาร</span><span class="nw">เรือรับรองอังสนาล่องแม่น้ำเจ้าพระยา</span></p>
+    <button class="open" id="open">เปิดการ์ด ♪</button>
+  </div></div>
+</section>
+
+<section id="invite">
+  <i class="spark" style="top:60px;left:8%;--s:26px"></i>
+  <i class="spark" style="top:420px;right:8%;--s:20px;--d:1.4s"></i>
+  <img class="arch" src="p8.jpg" alt="เบ๊นซ์และขวัญ">
+  <p class="parents" data-fit><span class="nw">คุณพ่อสุรินทร์ กุจิรพันธ์</span><span class="and">และ</span><span class="nw">คุณแม่วันเพ็ญ เจริญธรรม</span></p>
+  <p data-fit><span class="nw">มีความยินดีขอเรียนเชิญท่านร่วมเป็นเกียรติ</span><span class="nw">ในพิธีมงคลสมรส</span></p>
+  <div class="names" data-fit>
+    <b class="nw">ชมภัสสร กุจิรพันธ์ (เบ๊นซ์)</b>
+    <small class="nw" data-g="en">Chompassorn Kujirapan (Benz)</small>
+    <i>&amp;</i>
+    <b class="nw">ร้อยตำรวจเอก อิศรา เจริญธรรม (ขวัญ)</b>
+    <small class="nw" data-g="en">Police Captain Issara Charoenthum (Kwan)</small>
+  </div>
+  <p class="day nw">วันเสาร์ที่ 20 มีนาคม พ.ศ. 2570</p>
+  <div id="count" aria-label="นับถอยหลังถึงวันงาน">
+    <div><b id="cd">–</b><span>วัน</span></div>
+    <div><b id="ch">–</b><span>ชั่วโมง</span></div>
+    <div><b id="cm">–</b><span>นาที</span></div>
+    <div><b id="cs">–</b><span>วินาที</span></div>
+  </div>
+</section>
+
+<section id="schedule">
+  <p class="en">WEDDING SCHEDULE</p>
+  <h2>กำหนดการ</h2>
+  <p>วันเสาร์ที่ 20 มีนาคม พ.ศ. 2570</p>
+  <ul class="tl" data-fit>
+    <li><time>09.59 น.</time><span class="nw">พิธีสงฆ์</span><span class="nw">ณ วัดอรุณราชวรารามราชวรมหาวิหาร</span></li>
+    <li><time>10.59 น.</time><span class="nw">แขกผู้มีเกียรติ ลงทะเบียนขึ้นเรือรับรองอังสนา</span><span class="nw">ณ ท่าเรือหอประชุมกองทัพเรือ</span></li>
+    <li><time>11.29 น.</time><span class="nw">พิธีมงคลสมรสและหลั่งน้ำพระพุทธมนต์</span><span class="nw">ณ เรือรับรองอังสนา</span><span class="nw">แขกผู้มีเกียรติร่วมรับประทานอาหาร</span><span class="nw">พร้อมล่องเรือชมทิวทัศน์ริมสองฝั่งแม่น้ำเจ้าพระยา</span></li>
+    <li><time>14.59 น.</time><span class="nw">เรือรับรองกลับเทียบท่า</span><span class="nw">ณ ท่าเรือหอประชุมกองทัพเรือ</span></li>
+  </ul>
+  <img class="round" src="p10.jpg" alt="เบ๊นซ์และขวัญ ที่วัดอรุณ">
+</section>
+
+<section id="dress">
+  <i class="spark" style="top:70px;right:10%;--s:24px;--d:.6s"></i>
+  <p class="en">DRESS CODE</p>
+  <h2>การแต่งกาย</h2>
+  <p class="lead nw">ชุดไทย หรือ ชุดสุภาพโทนพาสเทล</p>
+  <div class="duo">
+    <img src="p6.jpg" alt="ตัวอย่างชุดไทย">
+    <img src="p12.jpg" alt="ตัวอย่างชุดสุภาพโทนพาสเทล">
+  </div>
+  <div class="pastel" role="img" aria-label="โทนสีพาสเทล"></div>
+  <p class="theme">Theme Pastel / Thai Dress</p>
+</section>
+
+<section id="venue">
+  <p class="en">LOCATION</p>
+  <h2>สถานที่</h2>
+  <img class="arch" src="p13.jpg" alt="วัดอรุณ">
+  <div class="place">
+    <strong class="nw">วัดอรุณราชวรารามราชวรมหาวิหาร</strong>
+    <span class="nw">พิธีสงฆ์ · 09.59 น.</span>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Wat%20Arun&amp;query_place_id=ChIJaSv_6gaZ4jARnbiUVn6Z_YY" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>เปิด Google Maps</a>
+  </div>
+  <div class="place">
+    <strong class="nw">หอประชุมกองทัพเรือ (ท่าเรือ)</strong>
+    <span class="nw">ลงทะเบียนขึ้นเรือรับรอง · 10.59 น.</span>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%AB%E0%B8%AD%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B8%E0%B8%A1%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B1%E0%B8%9E%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B8%AD" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>เปิด Google Maps</a>
+  </div>
+</section>
+
+<section id="moments">
+  <p class="en">OUR MOMENTS</p>
+  <h2>ความทรงจำของเรา</h2>
+  <div class="gal" id="gal"></div>
+  <div class="nav"><button id="prev" aria-label="รูปก่อนหน้า">‹</button><button id="next" aria-label="รูปถัดไป">›</button></div>
+  <p class="script" style="font-size:22px;color:var(--deep);margin-top:18px" data-fit><span class="nw">จากวันแรก</span><span class="nw">สู่วันที่เราจะเดินเคียงข้างกันตลอดไป</span></p>
+</section>
+
+<section id="gift">
+  <i class="spark" style="top:80px;left:8%;--s:24px;--d:.3s"></i>
+  <i class="spark" style="top:420px;right:7%;--s:18px;--d:1.7s"></i>
+  <p class="en">WEDDING GIFT</p>
+  <h2>ร่วมแสดงความยินดี</h2>
+  <p class="note" data-fit><span class="nw">ขอบคุณทุกความรักและความปรารถนาดี</span><span class="nw">ที่ส่งมาให้เราสองคน</span><span class="nw">สำหรับท่านที่ไม่สะดวกมาร่วมงาน</span><span class="nw">หรืออยากฝากของขวัญเล็ก ๆ แทนคำอวยพร</span><span class="nw">สามารถร่วมแสดงความยินดีกับบ่าวสาว</span><span class="nw">ผ่าน QR ด้านล่างนี้ได้เลย</span>
+  <em class="nw">รักและขอบคุณจากใจ เบ๊นซ์ &amp; ขวัญ ค่ะ/ครับ</em></p>
+  <img class="qr" src="qr.jpg" alt="QR พร้อมเพย์ สำหรับโอนเงิน">
+  <div class="bank">
+    <p style="font-weight:500;color:var(--deep)">ธนาคารกรุงศรีอยุธยา</p>
+    <p class="acc">804-9-81742-4</p>
+    <p>ชมภัสสร กุจิรพันธ์</p>
+    <button class="btn" id="copy">คัดลอกเลขบัญชี</button>
+    <span id="copied" aria-live="polite"></span>
+  </div>
+</section>
+
+<section id="thanks">
+  <div class="photo">
+    <img src="p16.jpg" alt="เบ๊นซ์และขวัญ">
+    <div class="frame"></div>
+    <i class="spark" style="top:6%;left:9%;--s:24px"></i>
+    <i class="spark" style="top:9%;right:11%;--s:18px;--d:1.2s"></i>
+  </div>
+  <div class="txt">
+    <p class="en">THANK YOU</p>
+    <h3 class="nw">ขอบคุณที่มาร่วมเป็นส่วนหนึ่งในวันสำคัญของเรา</h3>
+    <p class="script">เบ๊นซ์ &amp; ขวัญ · 20.03.2570</p>
+  </div>
+</section>
+<footer>With love · เบ๊นซ์ &amp; ขวัญ</footer>
+
+<script>
+{
+  const el = id => document.getElementById(id);
+
+  /* keep every line on one line: shrink a group's lines together if a screen is too narrow */
+  const fit = () => {
+    const groups = new Map();
+    document.querySelectorAll('.nw').forEach(e => {
+      const key = e.dataset.g || e.closest('[data-fit]') || e;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(e);
+    });
+    groups.forEach(lines => {
+      lines.forEach(l => l.style.fontSize = '');
+      let k = 1;
+      lines.filter(l => getComputedStyle(l).display !== 'inline').forEach(l => { const w = l.clientWidth - 2; if (l.scrollWidth > w) k = Math.min(k, w / l.scrollWidth); });
+      if (k < 1) lines.forEach(l => l.style.fontSize = (parseFloat(getComputedStyle(l).fontSize) * k * 0.98) + 'px');
+    });
+  };
+  document.fonts?.ready.then(fit); fit();
+  addEventListener('load', fit);
+  let lastW = innerWidth; addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; fit(); } });
+
+  /* gallery */
+  const pics = ['p2','p5','p15','p7','p3','p11','p14','p17','p9'];
+  const gal = el('gal');
+  gal.innerHTML = pics.map(p => `<img src="${p}.jpg" alt="ภาพความทรงจำของเบ๊นซ์และขวัญ" loading="lazy">`).join('');
+  const step = d => gal.scrollBy({left: d * gal.clientWidth * .8, behavior: 'smooth'});
+  el('prev').addEventListener('click', () => step(-1));
+  el('next').addEventListener('click', () => step(1));
+  gal.tabIndex = 0;
+  gal.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+
+  /* countdown */
+  const target = new Date('2027-03-20T09:59:00+07:00').getTime();
+  const tick = () => {
+    const s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    el('cd').textContent = Math.floor(s / 86400);
+    el('ch').textContent = Math.floor(s % 86400 / 3600);
+    el('cm').textContent = Math.floor(s % 3600 / 60);
+    el('cs').textContent = s % 60;
+  };
+  tick(); setInterval(tick, 1000);
+
+  /* copy account */
+  el('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('8049817424'); el('copied').textContent = 'คัดลอกแล้ว ✓'; }
+    catch { el('copied').textContent = 'เลขบัญชี 8049817424'; }
+  });
+
+  /* Original romantic Thai-style instrumental, played live by the page
+     (khlui-like flute lead, khim tremolo, string pad, soft bass and ching) */
+  const mhz = m => 440 * 2 ** ((m - 69) / 12);
+  const PENTA = [0, 2, 4, 7, 9];
+  const mel = n => 60 + Math.floor(n / 5) * 12 + PENTA[((n % 5) + 5) % 5];
+  const CH = {C:[48,52,55], Am:[45,48,52], F:[41,45,48], G:[43,47,50], Em:[40,43,47]};
+  /* each bar: [chord, [[melody degree, beats]...]]  (0 = C4; null = rest) */
+  const A = [
+    ['C', [[2,2],[3,1],[4,1]]], ['Am',[[5,3],[4,1]]], ['F', [[3,2],[2,1],[3,1]]], ['G', [[3,4]]],
+    ['C', [[5,1],[7,1],[6,2]]], ['Am',[[5,2],[3,2]]], ['F', [[4,1],[3,1],[2,1],[0,1]]], ['C', [[2,4]]]];
+  const B = [
+    ['Am',[[4,2],[5,2]]], ['Em',[[4,1],[3,1],[2,2]]], ['F', [[3,2],[4,1],[5,1]]], ['C', [[2,4]]],
+    ['Am',[[4,2],[5,1],[6,1]]], ['Em',[[7,2],[6,2]]], ['F', [[5,1],[4,1],[3,1],[4,1]]], ['G', [[3,2],[null,2]]],
+    ['C', [[5,4]]], ['C', [[null,4]]]];
+  const bars = [...A, ...B, ...A, ...B];
+  const BEAT = 0.82;
+  let ctx, out, rev, timer, bar = 0, nextT = 0, playing = false;
+
+  const setup = () => {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    out = ctx.createGain(); out.gain.value = 0.55; out.connect(ctx.destination);
+    rev = ctx.createConvolver();
+    const len = ctx.sampleRate * 3, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2.5; }
+    rev.buffer = ir;
+    const wet = ctx.createGain(); wet.gain.value = 0.45; rev.connect(wet); wet.connect(out);
+  };
+  const env = (g, t, a, peak, end) => {
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(peak, t + a);
+    g.gain.exponentialRampToValueAtTime(0.0008, end);
+  };
+  const pluck = (f, t, dur, vol) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle'; o.frequency.value = f;
+    env(g, t, 0.005, vol, t + dur);
+    o.connect(g); g.connect(out); g.connect(rev); o.start(t); o.stop(t + dur + 0.05);
+  };
+  const flute = (f, t, dur) => {   /* breathy lead with delayed vibrato */
+    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+    const lfo = ctx.createOscillator(), lg = ctx.createGain();
+    o.type = 'sine'; o2.type = 'triangle'; o.frequency.value = f; o2.frequency.value = f * 2;
+    lfo.frequency.value = 5.2; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * 0.006, t + Math.min(dur, 0.6));
+    lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
+    const g2 = ctx.createGain(); g2.gain.value = 0.12; o2.connect(g2); g2.connect(lp);
+    lp.type = 'lowpass'; lp.frequency.value = 2600; o.connect(lp); lp.connect(g);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.17, t + 0.09);
+    g.gain.setValueAtTime(0.15, t + dur * 0.7);
+    g.gain.linearRampToValueAtTime(0, t + dur + 0.12);
+    g.connect(out); g.connect(rev);
+    [o, o2, lfo].forEach(x => { x.start(t); x.stop(t + dur + 0.2); });
+  };
+  const pad = (notes, t, dur) => {
+    const g = ctx.createGain(), lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 900; lp.connect(g);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.05, t + 0.9);
+    g.gain.setValueAtTime(0.05, t + dur - 0.3);
+    g.gain.linearRampToValueAtTime(0, t + dur + 0.6);
+    g.connect(out); g.connect(rev);
+    notes.forEach(m => [-4, 4].forEach(dt => {
+      const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mhz(m + 12); o.detune.value = dt;
+      o.connect(lp); o.start(t); o.stop(t + dur + 0.7);
+    }));
+  };
+  const ching = (t, open) => {
+    const len = open ? 1.1 : 0.12, b = ctx.createBuffer(1, Math.floor(ctx.sampleRate * len), ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = b; bp.type = 'bandpass'; bp.frequency.value = open ? 6500 : 5000; bp.Q.value = 8;
+    g.gain.setValueAtTime(open ? 0.1 : 0.07, t); g.gain.exponentialRampToValueAtTime(0.001, t + len);
+    s.connect(bp); bp.connect(g); g.connect(out); g.connect(rev); s.start(t);
+  };
+  const schedule = () => {
+    while (nextT < ctx.currentTime + 1) {
+      const [chord, notes] = bars[bar], notesC = CH[chord], t0 = nextT, barLen = 4 * BEAT;
+      pad(notesC, t0, barLen);
+      pluck(mhz(notesC[0] - 12), t0, 2.6, 0.2);                       /* soft bass */
+      pluck(mhz(notesC[0] - 12), t0 + 2 * BEAT, 2, 0.12);
+      const arp = [0, 1, 2, 1, 2, 1, 0, 1];                           /* khim arpeggio in eighths */
+      arp.forEach((k, i) => pluck(mhz(notesC[k] + 12 + (i === 4 ? 12 : 0)), t0 + i * BEAT / 2, 0.9, 0.045));
+      ching(t0, true); ching(t0 + 2 * BEAT, false);
+      let t = t0;
+      notes.forEach(([n, beats]) => {
+        if (n !== null) {
+          const f = mhz(mel(n)), dur = beats * BEAT;
+          flute(f, t, dur * 0.95);
+          if (beats >= 3) for (let s = 0; s < dur - 0.2; s += 0.12) pluck(f * 2, t + s, 0.25, 0.025); /* khim tremolo on long notes */
+        }
+        t += beats * BEAT;
+      });
+      nextT += barLen; bar = (bar + 1) % bars.length;
+    }
+  };
+  const btn = el('music');
+  const play = async () => {
+    if (!ctx) setup();
+    try { await ctx.resume(); } catch { return; }
+    nextT = ctx.currentTime + 0.1; bar = 0; playing = true;
+    out.gain.setValueAtTime(0.55, ctx.currentTime);
+    schedule(); timer = setInterval(schedule, 200);
+    btn.classList.add('on'); btn.textContent = '♪';
+  };
+  const stop = () => {
+    playing = false; clearInterval(timer);
+    out.gain.setTargetAtTime(0, ctx.currentTime, 0.15);
+    btn.classList.remove('on'); btn.textContent = '♪';
+  };
+  btn.addEventListener('click', () => playing ? stop() : play());
+  el('open').addEventListener('click', () => {
+    if (!playing) play();
+    el('invite').scrollIntoView({behavior: 'smooth'});
+  });
+}
+</script>
+</body>
+</html>
