@@ -430,116 +430,21 @@ html[lang=en] .names small{display:none}
     catch { el('copied').textContent = (lang === 'en' ? 'Account number ' : 'เลขบัญชี ') + '8049817424'; }
   });
 
-  /* Original romantic Thai-style instrumental, played live by the page
-     (khlui-like flute lead, khim tremolo, string pad, soft bass and ching) */
-  const mhz = m => 440 * 2 ** ((m - 69) / 12);
-  const PENTA = [0, 2, 4, 7, 9];
-  const mel = n => 60 + Math.floor(n / 5) * 12 + PENTA[((n % 5) + 5) % 5];
-  const CH = {C:[48,52,55], Am:[45,48,52], F:[41,45,48], G:[43,47,50], Em:[40,43,47]};
-  /* each bar: [chord, [[melody degree, beats]...]]  (0 = C4; null = rest) */
-  const A = [
-    ['C', [[2,2],[3,1],[4,1]]], ['Am',[[5,3],[4,1]]], ['F', [[3,2],[2,1],[3,1]]], ['G', [[3,4]]],
-    ['C', [[5,1],[7,1],[6,2]]], ['Am',[[5,2],[3,2]]], ['F', [[4,1],[3,1],[2,1],[0,1]]], ['C', [[2,4]]]];
-  const B = [
-    ['Am',[[4,2],[5,2]]], ['Em',[[4,1],[3,1],[2,2]]], ['F', [[3,2],[4,1],[5,1]]], ['C', [[2,4]]],
-    ['Am',[[4,2],[5,1],[6,1]]], ['Em',[[7,2],[6,2]]], ['F', [[5,1],[4,1],[3,1],[4,1]]], ['G', [[3,2],[null,2]]],
-    ['C', [[5,4]]], ['C', [[null,4]]]];
-  const bars = [...A, ...B, ...A, ...B];
-  const BEAT = 0.82;
-  let ctx, out, rev, timer, bar = 0, nextT = 0, playing = false;
-
-  const setup = () => {
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    out = ctx.createGain(); out.gain.value = 0.55; out.connect(ctx.destination);
-    rev = ctx.createConvolver();
-    const len = ctx.sampleRate * 3, ir = ctx.createBuffer(2, len, ctx.sampleRate);
-    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2.5; }
-    rev.buffer = ir;
-    const wet = ctx.createGain(); wet.gain.value = 0.45; rev.connect(wet); wet.connect(out);
-  };
-  const env = (g, t, a, peak, end) => {
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(peak, t + a);
-    g.gain.exponentialRampToValueAtTime(0.0008, end);
-  };
-  const pluck = (f, t, dur, vol) => {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = 'triangle'; o.frequency.value = f;
-    env(g, t, 0.005, vol, t + dur);
-    o.connect(g); g.connect(out); g.connect(rev); o.start(t); o.stop(t + dur + 0.05);
-  };
-  const flute = (f, t, dur) => {   /* breathy lead with delayed vibrato */
-    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
-    const lfo = ctx.createOscillator(), lg = ctx.createGain();
-    o.type = 'sine'; o2.type = 'triangle'; o.frequency.value = f; o2.frequency.value = f * 2;
-    lfo.frequency.value = 5.2; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * 0.006, t + Math.min(dur, 0.6));
-    lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
-    const g2 = ctx.createGain(); g2.gain.value = 0.12; o2.connect(g2); g2.connect(lp);
-    lp.type = 'lowpass'; lp.frequency.value = 2600; o.connect(lp); lp.connect(g);
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(0.17, t + 0.09);
-    g.gain.setValueAtTime(0.15, t + dur * 0.7);
-    g.gain.linearRampToValueAtTime(0, t + dur + 0.12);
-    g.connect(out); g.connect(rev);
-    [o, o2, lfo].forEach(x => { x.start(t); x.stop(t + dur + 0.2); });
-  };
-  const pad = (notes, t, dur) => {
-    const g = ctx.createGain(), lp = ctx.createBiquadFilter();
-    lp.type = 'lowpass'; lp.frequency.value = 900; lp.connect(g);
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(0.05, t + 0.9);
-    g.gain.setValueAtTime(0.05, t + dur - 0.3);
-    g.gain.linearRampToValueAtTime(0, t + dur + 0.6);
-    g.connect(out); g.connect(rev);
-    notes.forEach(m => [-4, 4].forEach(dt => {
-      const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mhz(m + 12); o.detune.value = dt;
-      o.connect(lp); o.start(t); o.stop(t + dur + 0.7);
-    }));
-  };
-  const ching = (t, open) => {
-    const len = open ? 1.1 : 0.12, b = ctx.createBuffer(1, Math.floor(ctx.sampleRate * len), ctx.sampleRate), d = b.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    const s = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
-    s.buffer = b; bp.type = 'bandpass'; bp.frequency.value = open ? 6500 : 5000; bp.Q.value = 8;
-    g.gain.setValueAtTime(open ? 0.1 : 0.07, t); g.gain.exponentialRampToValueAtTime(0.001, t + len);
-    s.connect(bp); bp.connect(g); g.connect(out); g.connect(rev); s.start(t);
-  };
-  const schedule = () => {
-    while (nextT < ctx.currentTime + 1) {
-      const [chord, notes] = bars[bar], notesC = CH[chord], t0 = nextT, barLen = 4 * BEAT;
-      pad(notesC, t0, barLen);
-      pluck(mhz(notesC[0] - 12), t0, 2.6, 0.2);                       /* soft bass */
-      pluck(mhz(notesC[0] - 12), t0 + 2 * BEAT, 2, 0.12);
-      const arp = [0, 1, 2, 1, 2, 1, 0, 1];                           /* khim arpeggio in eighths */
-      arp.forEach((k, i) => pluck(mhz(notesC[k] + 12 + (i === 4 ? 12 : 0)), t0 + i * BEAT / 2, 0.9, 0.045));
-      ching(t0, true); ching(t0 + 2 * BEAT, false);
-      let t = t0;
-      notes.forEach(([n, beats]) => {
-        if (n !== null) {
-          const f = mhz(mel(n)), dur = beats * BEAT;
-          flute(f, t, dur * 0.95);
-          if (beats >= 3) for (let s = 0; s < dur - 0.2; s += 0.12) pluck(f * 2, t + s, 0.25, 0.025); /* khim tremolo on long notes */
-        }
-        t += beats * BEAT;
-      });
-      nextT += barLen; bar = (bar + 1) % bars.length;
-    }
-  };
+  /* Original retro-Siam instrumental made for this card (song.mp3, 4 minutes, looped) */
+  const song = new Audio('song.mp3');
+  song.loop = true; song.preload = 'none';
   const btn = el('music');
+  let playing = false;
   const play = async () => {
-    if (!ctx) setup();
-    try { await ctx.resume(); } catch { return; }
-    nextT = ctx.currentTime + 0.1; bar = 0; playing = true;
-    out.gain.setValueAtTime(0.55, ctx.currentTime);
-    schedule(); timer = setInterval(schedule, 200);
-    btn.classList.add('on'); btn.textContent = '♪';
+    playing = true; btn.classList.add('on');
+    try { await song.play(); } catch { if (song.paused) stop(); }
   };
-  const stop = () => {
-    playing = false; clearInterval(timer);
-    out.gain.setTargetAtTime(0, ctx.currentTime, 0.15);
-    btn.classList.remove('on'); btn.textContent = '♪';
-  };
+  const stop = () => { playing = false; song.pause(); btn.classList.remove('on'); };
   btn.addEventListener('click', () => playing ? stop() : play());
+  /* quiet while the guest is in another app, carries on when they return */
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) song.pause(); else if (playing) play();
+  });
   el('open').addEventListener('click', () => {
     if (!playing) play();
     el('invite').scrollIntoView({behavior: 'smooth'});
