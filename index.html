@@ -110,15 +110,26 @@ footer{padding:20px;font-size:13px;color:var(--mute)}
 #music.on{animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#music.on{animation:none}}
+
+/* language switch */
+#lang{position:absolute;top:24px;left:24px;z-index:9;display:flex;padding:3px;border-radius:999px;background:rgba(255,252,243,.94);border:1px solid var(--gold);box-shadow:0 3px 12px rgba(74,59,34,.22)}
+#lang button{min-width:48px;height:38px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--deep);font:500 15px/1 Taviraj,serif;cursor:pointer}
+#lang button[aria-pressed=true]{background:var(--deep);color:#fff}
+#lang button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+html[lang=en] .names small{display:none}
 </style>
 </head>
 <body>
 
+<div id="lang" role="group" aria-label="เลือกภาษา / Language">
+  <button type="button" data-lang="th" lang="th" aria-pressed="true">ไทย</button>
+  <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+</div>
 <button id="music" aria-label="เปิดหรือปิดเพลง" title="เพลง">♪</button>
 
 <section id="cover">
   <div class="frame"></div>
-  <i class="spark" style="top:7%;left:10%;--s:30px"></i>
+  <i class="spark" style="top:15%;left:10%;--s:30px"></i>
   <i class="spark" style="top:12%;right:12%;--s:22px;--d:1s"></i>
   <i class="spark" style="top:26%;left:22%;--s:14px;--d:2s"></i>
   <div class="pic"><img src="p9.jpg" alt="เบ๊นซ์และขวัญ ที่วัดอรุณ">
@@ -281,6 +292,105 @@ footer{padding:20px;font-size:13px;color:var(--mute)}
   gal.tabIndex = 0;
   gal.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
 
+  /* language: the page is written in Thai; EN maps each Thai line to its English line */
+  const EN = {
+    'เบ๊นซ์ & ขวัญ · Wedding': 'Benz & Kwan · Wedding',
+    'เบ๊นซ์ & ขวัญ': 'Benz & Kwan',
+    '20 . 03 . 2570': '20 . 03 . 2027',
+    'วัดอรุณราชวรารามราชวรมหาวิหาร': 'Wat Arun Ratchawararam',
+    'เรือรับรองอังสนาล่องแม่น้ำเจ้าพระยา': 'Angsana Cruise on the Chao Phraya River',
+    'เปิดการ์ด ♪': 'Open Invitation ♪',
+    'คุณพ่อสุรินทร์ กุจิรพันธ์': 'Mr. Surin Kujirapan',
+    'และ': 'and',
+    'คุณแม่วันเพ็ญ เจริญธรรม': 'Mrs. Wanphen Charoenthum',
+    'มีความยินดีขอเรียนเชิญท่านร่วมเป็นเกียรติ': 'request the honour of your presence',
+    'ในพิธีมงคลสมรส': 'at the wedding of',
+    'ชมภัสสร กุจิรพันธ์ (เบ๊นซ์)': 'Chompassorn Kujirapan (Benz)',
+    'ร้อยตำรวจเอก อิศรา เจริญธรรม (ขวัญ)': 'Police Captain Issara Charoenthum (Kwan)',
+    'วันเสาร์ที่ 20 มีนาคม พ.ศ. 2570': 'Saturday, 20 March 2027',
+    'วัน': 'Days', 'ชั่วโมง': 'Hours', 'นาที': 'Minutes', 'วินาที': 'Seconds',
+    'ลงทะเบียนร่วมงาน': 'Kindly Reply',
+    'กำหนดการ': 'Order of the Day',
+    '09.59 น.': '9:59 AM', '10.59 น.': '10:59 AM', '11.29 น.': '11:29 AM', '14.59 น.': '2:59 PM',
+    'พิธีสงฆ์': 'Buddhist Blessing Ceremony',
+    'ณ วัดอรุณราชวรารามราชวรมหาวิหาร': 'Wat Arun Ratchawararam',
+    'แขกผู้มีเกียรติลงทะเบียนขึ้นเรือรับรองอังสนา': 'Guest Registration & Boarding',
+    'ณ ท่าเรือหอประชุมกองทัพเรือ': 'Royal Thai Navy Convention Hall Pier',
+    'พิธีมงคลสมรสและหลั่งน้ำพระพุทธมนต์': 'Wedding & Holy Water Ceremony',
+    'แขกผู้มีเกียรติร่วมรับประทานอาหาร': 'Followed by a meal with our guests',
+    'ล่องเรือชมทิวทัศน์ริมสองฝั่งแม่น้ำเจ้าพระยา': 'and a scenic Chao Phraya River cruise',
+    'เรือรับรองกลับเทียบท่า': 'Return to the Pier',
+    'การแต่งกาย': 'What to Wear',
+    'ชุดไทย หรือ ชุดสุภาพโทนพาสเทล': 'Thai dress or smart pastel attire',
+    'สถานที่': 'Venues',
+    'พิธีสงฆ์ · 09.59 น.': 'Blessing ceremony · 9:59 AM',
+    'เปิด Google Maps': 'Open Google Maps',
+    'หอประชุมกองทัพเรือ (ท่าเรือ)': 'Royal Thai Navy Convention Hall (Pier)',
+    'ลงทะเบียนขึ้นเรือรับรอง · 10.59 น.': 'Registration & boarding · 10:59 AM',
+    'เพื่อให้บ่าวสาวเตรียมที่นั่งบนเรือรับรอง': 'To help us prepare your seat on board',
+    'และดูแลทุกท่านได้อย่างอบอุ่น': 'and welcome you warmly,',
+    'รบกวนลงทะเบียนตอบรับการร่วมงานล่วงหน้า': 'please let us know if you can join us',
+    'ตอบรับการร่วมงาน': 'Will you join us?',
+    'ใช้เวลาไม่ถึง 1 นาที': 'It takes less than a minute',
+    'ลงทะเบียนเลย': 'RSVP Now',
+    'ความทรงจำของเรา': 'Our Story',
+    'จากวันแรก': 'From the very first day',
+    'สู่วันที่เราจะเดินเคียงข้างกันตลอดไป': 'to walking side by side, forever',
+    'ร่วมแสดงความยินดี': 'With Your Blessing',
+    'ขอบคุณทุกความรักและความปรารถนาดี': 'Thank you for all the love',
+    'ที่ส่งมาให้เราสองคน': 'and good wishes you have sent us.',
+    'สำหรับท่านที่ไม่สะดวกมาร่วมงาน': 'If you are unable to join us,',
+    'หรืออยากฝากของขวัญเล็ก ๆ แทนคำอวยพร': 'or would like to send a small gift,',
+    'สามารถร่วมแสดงความยินดีกับบ่าวสาว': 'you may share your blessing',
+    'ผ่าน QR ด้านล่างนี้ได้เลย': 'with the QR code below.',
+    'รักและขอบคุณจากใจ เบ๊นซ์ & ขวัญ ค่ะ/ครับ': 'With love, Benz & Kwan',
+    'ธนาคารกรุงศรีอยุธยา': 'Bank of Ayudhya (Krungsri)',
+    'ชมภัสสร กุจิรพันธ์': 'Chompassorn Kujirapan',
+    'คัดลอกเลขบัญชี': 'Copy Account Number',
+    'ขอบคุณที่มาร่วมเป็นส่วนหนึ่งในวันสำคัญของเรา': 'for being part of our special day',
+    'เบ๊นซ์ & ขวัญ · 20.03.2570': 'Benz & Kwan · 20.03.2027',
+    'With love · เบ๊นซ์ & ขวัญ': 'With love · Benz & Kwan',
+    /* image descriptions and button labels */
+    'เปิดหรือปิดเพลง': 'Play or pause music', 'เพลง': 'Music',
+    'เบ๊นซ์และขวัญ ที่วัดอรุณ': 'Benz and Kwan at Wat Arun',
+    'เบ๊นซ์และขวัญ': 'Benz and Kwan',
+    'นับถอยหลังถึงวันงาน': 'Countdown to the wedding day',
+    'ตัวอย่างชุดไทย': 'Example of Thai dress',
+    'ตัวอย่างชุดสุภาพโทนพาสเทล': 'Example of smart pastel attire',
+    'โทนสีพาสเทล': 'Pastel colours', 'วัดอรุณ': 'Wat Arun',
+    'รูปก่อนหน้า': 'Previous photo', 'รูปถัดไป': 'Next photo',
+    'ภาพความทรงจำของเบ๊นซ์และขวัญ': 'A memory of Benz and Kwan',
+    'QR พร้อมเพย์ สำหรับโอนเงิน': 'PromptPay QR code for bank transfer'
+  };
+  const slots = [[document.title, v => document.title = v]];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT,
+    n => n.parentElement.closest('script,#lang') || !(n.data.trim() in EN) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT);
+  while (walker.nextNode()) { const n = walker.currentNode; slots.push([n.data.trim(), v => n.data = v]); }
+  ['alt', 'aria-label', 'title'].forEach(a => document.querySelectorAll(`body [${a}]`).forEach(e => {
+    if (e.getAttribute(a) in EN) slots.push([e.getAttribute(a), v => e.setAttribute(a, v)]);
+  }));
+  let lang = 'th';
+  const setLang = next => {
+    /* keep the reader at the same place while line heights change */
+    const here = [...document.querySelectorAll('section')].filter(x => x.getBoundingClientRect().top <= 80).pop();
+    const before = here?.getBoundingClientRect().top;
+    lang = next;
+    document.documentElement.lang = next;
+    slots.forEach(([th, put]) => put(next === 'en' ? EN[th] : th));
+    el('copied').textContent = '';
+    document.querySelectorAll('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === next));
+    fit();
+    if (here && scrollY > 0) scrollBy({top: here.getBoundingClientRect().top - before, behavior: 'instant'});
+  };
+  document.querySelectorAll('#lang button').forEach(b => b.addEventListener('click', () => {
+    setLang(b.dataset.lang);
+    /* the address keeps the choice, so a copied link opens in the same language */
+    const u = new URL(location.href);
+    if (lang === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+    try { history.replaceState(null, '', u); } catch {}
+  }));
+  if (new URLSearchParams(location.search).get('lang') === 'en') setLang('en');
+
   /* countdown */
   const target = new Date('2027-03-20T09:59:00+07:00').getTime();
   const tick = () => {
@@ -294,8 +404,8 @@ footer{padding:20px;font-size:13px;color:var(--mute)}
 
   /* copy account */
   el('copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText('8049817424'); el('copied').textContent = 'คัดลอกแล้ว ✓'; }
-    catch { el('copied').textContent = 'เลขบัญชี 8049817424'; }
+    try { await navigator.clipboard.writeText('8049817424'); el('copied').textContent = lang === 'en' ? 'Copied ✓' : 'คัดลอกแล้ว ✓'; }
+    catch { el('copied').textContent = (lang === 'en' ? 'Account number ' : 'เลขบัญชี ') + '8049817424'; }
   });
 
   /* Original romantic Thai-style instrumental, played live by the page
